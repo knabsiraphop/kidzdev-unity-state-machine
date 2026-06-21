@@ -1,0 +1,16 @@
+{
+  "name": "KidzDev.Unity.StateMachine",
+  "rootNamespace": "KidzDev.Unity.StateMachine",
+  "references": [
+    "UniTask"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

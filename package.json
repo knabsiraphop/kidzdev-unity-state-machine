@@ -1,0 +1,20 @@
+{
+  "name": "com.kidzdev.unity.state-machine",
+  "version": "1.0.0",
+  "displayName": "KidzDev Unity State Machine",
+  "description": "Production-grade state machine for Unity — synchronous and UniTask-async flavors, optional transition graph with per-edge guards, QueueLatest policy for button-mash safety, and no-state-collapse guarantees.",
+  "unity": "6000.0",
+  "author": {
+    "name": "KidzDev"
+  },
+  "dependencies": {
+    "com.cysharp.unitask": "2.5.11"
+  },
+  "samples": [
+    {
+      "displayName": "Demo",
+      "description": "Async UI screen transitions (MainMenu, Settings, Gameplay, Pause) with CanvasGroup fades, a declared legal transition graph, and QueueLatest to handle rapid button presses safely.",
+      "path": "Samples~/Demo"
+    }
+  ]
+}

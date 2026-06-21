@@ -1,0 +1,18 @@
+{
+  "name": "KidzDev.Unity.StateMachine.Demo",
+  "rootNamespace": "KidzDev.Unity.StateMachine.Demo",
+  "references": [
+    "KidzDev.Unity.StateMachine",
+    "UniTask",
+    "UnityEngine.UI"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": false,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}
