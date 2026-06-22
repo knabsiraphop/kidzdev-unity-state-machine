@@ -1,9 +1,8 @@
 {
-  "name": "KidzDev.Unity.StateMachine.Demo",
-  "rootNamespace": "KidzDev.Unity.StateMachine.Demo",
+  "name": "KidzDev.Unity.StateMachine.SyncAiBehavior",
+  "rootNamespace": "KidzDev.Unity.StateMachine.SyncAiBehavior",
   "references": [
     "KidzDev.Unity.StateMachine",
-    "UniTask",
     "UnityEngine.UI"
   ],
   "includePlatforms": [],

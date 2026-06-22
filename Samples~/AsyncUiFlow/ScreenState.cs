@@ -2,7 +2,7 @@ using System.Threading;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 
-namespace KidzDev.Unity.StateMachine.Demo
+namespace KidzDev.Unity.StateMachine.AsyncUiFlow
 {
     /// <summary>
     /// An async state that represents one UI panel. EnterAsync fades the <see cref="CanvasGroup"/> in;
@@ -15,9 +15,6 @@ namespace KidzDev.Unity.StateMachine.Demo
 
         public AppScreen Key { get; }
 
-        /// <param name="key">The <see cref="AppScreen"/> this state represents.</param>
-        /// <param name="panel">The <see cref="CanvasGroup"/> to show/hide.</param>
-        /// <param name="fadeDuration">Fade time in seconds.</param>
         public ScreenState(AppScreen key, CanvasGroup panel, float fadeDuration = 0.25f)
         {
             Key = key;
@@ -25,7 +22,6 @@ namespace KidzDev.Unity.StateMachine.Demo
             _fadeDuration = fadeDuration;
         }
 
-        /// <inheritdoc/>
         public async UniTask EnterAsync(CancellationToken ct)
         {
             _panel.interactable = false;
@@ -34,7 +30,6 @@ namespace KidzDev.Unity.StateMachine.Demo
             _panel.interactable = true;
         }
 
-        /// <inheritdoc/>
         public async UniTask ExitAsync(CancellationToken ct)
         {
             _panel.interactable = false;
@@ -42,7 +37,6 @@ namespace KidzDev.Unity.StateMachine.Demo
             _panel.blocksRaycasts = false;
         }
 
-        /// <inheritdoc/>
         public void Tick() { }
 
         private async UniTask FadeAsync(float from, float to, CancellationToken ct)

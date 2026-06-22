@@ -12,9 +12,14 @@
   },
   "samples": [
     {
-      "displayName": "Demo",
-      "description": "Async UI screen transitions (MainMenu, Settings, Gameplay, Pause) with CanvasGroup fades, a declared legal transition graph, and QueueLatest to handle rapid button presses safely.",
-      "path": "Samples~/Demo"
+      "displayName": "Async UI Flow",
+      "description": "Use AsyncStateMachine when transitions take time: four UI panels with CanvasGroup fades, a declared legal transition graph, QueueLatest button-mash safety, and fallback recovery.",
+      "path": "Samples~/AsyncUiFlow"
+    },
+    {
+      "displayName": "Sync AI Behavior",
+      "description": "Use StateMachine when transitions are instant and per-state work runs in Tick(): a guard enemy that Patrols, Chases, Attacks, and Flees based on distance and health, with a guard predicate on the Flee edge.",
+      "path": "Samples~/SyncAiBehavior"
     }
   ]
 }

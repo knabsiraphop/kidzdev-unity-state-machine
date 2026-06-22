@@ -2,22 +2,19 @@ using Cysharp.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace KidzDev.Unity.StateMachine.Demo
+namespace KidzDev.Unity.StateMachine.AsyncUiFlow
 {
     /// <summary>
-    /// Wires four UI panels to an <see cref="AsyncStateMachine{TState}"/> and demonstrates:
+    /// Drives four UI panels with an <see cref="AsyncStateMachine{TState}"/> to demonstrate:
     /// <list type="bullet">
-    ///   <item>A declared legal transition graph — illegal jumps are blocked + logged.</item>
-    ///   <item><see cref="TransitionPolicy.QueueLatest"/> — rapid button presses during a fade settle on the last-pressed screen.</item>
-    ///   <item>Fallback recovery — if a panel's EnterAsync fails the machine falls back to MainMenu.</item>
+    ///   <item>CanvasGroup fade-in/out per state — transitions take time (async).</item>
+    ///   <item>A declared legal transition graph — illegal jumps are blocked and logged.</item>
+    ///   <item><see cref="TransitionPolicy.QueueLatest"/> — rapid button presses during a fade
+    ///         coalesce to the last press instead of queuing a chain of fades.</item>
+    ///   <item>Fallback recovery — if a panel's EnterAsync throws, the machine returns to MainMenu.</item>
     /// </list>
-    ///
-    /// <b>Scene setup:</b>
-    /// <list type="number">
-    ///   <item>Create a Canvas with four child panels (each with a CanvasGroup): MainMenu, Settings, Gameplay, Pause.</item>
-    ///   <item>Add this MonoBehaviour to the Canvas root and wire each <c>*Panel</c> and <c>*Button</c> field in the Inspector.</item>
-    ///   <item>Enter Play mode and click the buttons.</item>
-    /// </list>
+    /// <b>Use async when:</b> transitions themselves take time (animations, resource loads, cutscenes).
+    /// Compare with <c>SyncAiBehavior</c> where transitions are instant and work lives in <c>Tick()</c>.
     /// </summary>
     public sealed class UiFlowController : MonoBehaviour
     {
@@ -53,7 +50,6 @@ namespace KidzDev.Unity.StateMachine.Demo
                 .AddState(new ScreenState(AppScreen.Settings,  settingsPanel,  fadeDuration))
                 .AddState(new ScreenState(AppScreen.Gameplay,  gameplayPanel,  fadeDuration))
                 .AddState(new ScreenState(AppScreen.Pause,     pausePanel,     fadeDuration))
-                // Legal transition graph — comment this block out to enable permit-all mode
                 .Permit(AppScreen.MainMenu,  AppScreen.Settings, AppScreen.Gameplay)
                 .Permit(AppScreen.Settings,  AppScreen.MainMenu)
                 .Permit(AppScreen.Gameplay,  AppScreen.Pause)
@@ -63,18 +59,17 @@ namespace KidzDev.Unity.StateMachine.Demo
                 .EnableLogging()
                 .Build();
 
-            // Hide all panels instantly before the first fade-in
             SetAlpha(mainMenuPanel, 0f);
             SetAlpha(settingsPanel, 0f);
             SetAlpha(gameplayPanel, 0f);
             SetAlpha(pausePanel,    0f);
 
-            WireButton(toSettingsButton,  AppScreen.Settings);
-            WireButton(toGameplayButton,  AppScreen.Gameplay);
+            WireButton(toSettingsButton,   AppScreen.Settings);
+            WireButton(toGameplayButton,   AppScreen.Gameplay);
             WireButton(settingsBackButton, AppScreen.MainMenu);
-            WireButton(pauseButton,       AppScreen.Pause);
-            WireButton(resumeButton,      AppScreen.Gameplay);
-            WireButton(pauseToMenuButton, AppScreen.MainMenu);
+            WireButton(pauseButton,        AppScreen.Pause);
+            WireButton(resumeButton,       AppScreen.Gameplay);
+            WireButton(pauseToMenuButton,  AppScreen.MainMenu);
         }
 
         private async void Start()
