@@ -153,3 +153,7 @@ A top-down guard enemy driven by `StateMachine<AiState>` with four states: Patro
 - Target enters the red **attack ring** (radius 3.5) → guard turns **red** and drains health.
 - Health drops below 40 % → `Chase/Attack → Flee` edge fires (guard predicate); guard turns **green** and runs until it reaches **safe range**.
 - Bottom-left HUD shows current state name and live HP. Bottom-right log shows every timestamped transition. Top-right legend maps colors to states.
+
+## Authorship
+
+Built with [Claude Code](https://claude.com/claude-code), Anthropic's AI coding agent: the design, direction, and review are human ([@knabsiraphop](https://github.com/knabsiraphop)); most of the implementation code was written by Claude under that direction. All code is original — nothing copied from or bundled with third-party sources.
